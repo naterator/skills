@@ -76,15 +76,20 @@ things inbox --json --search='ITEM'
 
 Use argument arrays or correct shell quoting for real user text. The `--` before the title prevents titles from being interpreted as flags. The installed CLI accepts the space-separated date/time format above; its validation rejects `YYYY-MM-DD@HH:MM`, even though the underlying Things URL scheme documents that form.
 
+## Preserve the Things ID
+
+- Carry forward the exact, case-sensitive to-do ID from the verified CLI result (`uuid`) or from the `id` parameter in the item's Things link. For an existing item, capture its ID before an action that could remove it from later lookup.
+- When the interaction is being saved to Context, pass along the item title, dated action or outcome, Things ID, and `things:///show?id=ID` link. Report an unavailable or ambiguous ID so the rest of the save can proceed.
+- For a later authorized update, confirm the target with `things show --id=ID --json`, apply the change with `things update --id=ID`, and verify it against the same ID. Consult the CLI help, use the existing authorization setup, and preserve unrelated notes. If the saved ID cannot be confirmed, identify the item unambiguously before changing anything. Keep authorization tokens out of saved records and tool output.
+
 ## Verification limits and failures
 
 - The current CLI's list JSON exposes the scheduled date and notes, but not the exact alarm time; `things show --json` is even more limited. Check any alarm field if a newer CLI exposes one. Otherwise confirm the submitted time and saved date without claiming an independently verified alarm time. Do not open the interface to fill this verification gap.
 - If sandbox restrictions prevent the CLI from launching Things, use the normal permission mechanism for the same authorized CLI action. Before retrying an uncertain result, check whether the item already exists.
 - If the CLI or Things is unavailable, or access is denied, report the concrete blocker. Do not install software, change permissions, write the database, or fall back to UI automation on your own.
-- A follow-up correction to the item just created should use its verified UUID with `things update`, preserving unrelated notes. Consult its help and existing authorization setup; never print or embed an authorization token in the skill or tool output.
 - Do not create a second reminder through Codex automations, Calendar, or another app unless requested.
 
-Reference: [Things URL scheme](https://culturedcode.com/things/support/articles/2803573/) documents scheduling and Inbox behavior. Prefer the installed CLI's help for its accepted argument syntax.
+Prefer the installed CLI's help for its accepted argument syntax. Cultured Code documents scheduling, Inbox behavior, and finding IDs with **Share → Copy Link**. [Things URL scheme](https://culturedcode.com/things/support/articles/2803573/)
 
 ## Dependencies and portability
 
